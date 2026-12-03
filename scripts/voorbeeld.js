@@ -170,7 +170,7 @@ async function vul(basis, beheerToken) {
     plaatsen: { [functie.BV]: 1, [functie.CH]: 1, [functie.MS]: 4 },
   });
   await api('/voertuigen', 'POST', {
-    naam: 'Reddingsboot', roepnummer: 'RB-1', soort: 'vaartuig', vervoer: 'lopend',
+    naam: 'Reddingsboot', roepnummer: 'RB-1', soort: 'vaartuig', vervoer: 'lopend', icoon: '🚤', // eigen icoon
     plaatsen: { [functie.SCH]: 1 }, overig: 2, omschrijving: 'Ligt in de haven naast de kazerne',
   });
   await api('/voertuigen', 'POST', {
@@ -185,6 +185,7 @@ async function vul(basis, beheerToken) {
 
   // Tabblad Links: vaste links voor iedereen, in groepen
   await api('/links', 'PUT', { groepen: [
+    { groep: 'Wie vraag je waarvoor?', tekst: 'Vragen over enscenering of oefenmateriaal? Vraag Jesse of Gijs.', links: [] },
     { groep: 'Draaiboeken', links: [
       { titel: 'Draaiboek ademlucht', url: 'https://duinwijk.example/draaiboek-ademlucht.pdf' },
       { titel: 'Draaiboek waterongevallen', url: 'https://duinwijk.example/draaiboek-water.pdf' },
@@ -298,7 +299,8 @@ async function vul(basis, beheerToken) {
   // Over 11 dagen: varen en pompen, nog niet iedereen heeft gereageerd (Bas nog niet)
   const varen = await plan(dag(11), [
     { onderwerp: 'Varen en redden uit het water', voertuig_ids: [boot.id], oefenleider_ids: [id('Gijs')] },
-    { onderwerp: 'Pompbediening en waterwinning', voertuig_ids: [msa.id] }, // de TS trekt de MSA
+    // de TS trekt de MSA; een oefenleider van buiten de post (zonder account)
+    { onderwerp: 'Pompbediening en waterwinning', voertuig_ids: [msa.id], externe_oefenleider: 'Marco (buurpost Zeedorp)' },
   ], { melden: true });
   await antwoorden(varen, [
     ...ja(['Jeroen', 'Anouk', 'Chris', 'Gijs', 'Hanna', 'Ivo', 'Mila', 'Niels', 'Olga']),
