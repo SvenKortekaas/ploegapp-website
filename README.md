@@ -132,7 +132,7 @@ gepubliceerd wordt; daarvoor:
   week wachttijd na elke nieuwe versie.
 - **CodeQL** (`.github/workflows/codeql.yml`) scant de workflows en scripts bij een push of pull request
   die ze verandert (geen vaste wekelijkse run); bevindingen staan onder Security → Code scanning.
-- **Beveiligingsscans** (`.github/workflows/beveiliging.yml`) bij elke push en elke maandag:
+- **Beveiligingsscans** (`.github/workflows/beveiliging.yml`) bij elke push en handmatig (geen vaste wekelijkse run):
   gitleaks zoekt geheimen in de hele git-historie, `npm audit` lekken met ernst hoog of kritiek in
   de npm-pakketten (ook die van Lighthouse). Publiceren wacht hierop. Rood door `npm audit`? Dan
   `npm audit fix` (voor Lighthouse met `--prefix .github/lighthouse`).

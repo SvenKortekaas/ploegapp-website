@@ -2,8 +2,8 @@
 # (npm audit, ook die van Lighthouse). Elk gevonden geheim en elk lek met ernst hoog of kritiek maakt de
 # run rood.
 #
-# Wanneer: bij elke push en pull request via site.yml (publiceren wacht op deze scans), elke maandag
-# (er worden steeds nieuwe lekken bekend, ook als er niets verandert) en handmatig.
+# Wanneer: bij elke push en pull request via site.yml (publiceren wacht op deze scans) en handmatig.
+# Geen vaste wekelijkse run (scheelt Actions-minuten); Dependabot meldt nieuwe lekken in de pakketten.
 #
 # gitleaks: vaste versie, gedownload met een gecontroleerd controlegetal (SHA-256). Bijwerken: kies een
 # release die minstens twee weken oud is, zet het nummer bij VERSIE en neem het controlegetal van
@@ -11,8 +11,6 @@
 name: Beveiligingsscans
 
 on:
-  schedule:
-    - cron: '17 5 * * 1' # elke maandag
   workflow_dispatch:
   workflow_call:
 
