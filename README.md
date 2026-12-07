@@ -134,7 +134,8 @@ gepubliceerd wordt; daarvoor:
   die ze verandert (geen vaste wekelijkse run); bevindingen staan onder Security → Code scanning.
 - **Beveiligingsscans** (`.github/workflows/beveiliging.yml`) bij elke push en handmatig (geen vaste wekelijkse run):
   gitleaks zoekt geheimen in de hele git-historie, `npm audit` lekken met ernst hoog of kritiek in
-  de npm-pakketten (ook die van Lighthouse). Publiceren wacht hierop. Rood door `npm audit`? Dan
+  de npm-pakketten (ook die van Lighthouse), Trivy controleert die pakketten nog eens met een andere
+  lekkendatabase. Publiceren wacht hierop. Rood door `npm audit`? Dan
   `npm audit fix` (voor Lighthouse met `--prefix .github/lighthouse`).
 - **`scripts/workflows.test.js`** (`npm test`) bewaakt de regels hierboven: acties vast op een
   commit, bovenaan alleen leesrechten, geen token in checkout, publiceren wacht op de scans.

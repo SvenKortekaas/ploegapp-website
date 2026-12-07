@@ -1,6 +1,6 @@
-# Beveiligingsscans: geheimen in de hele git-historie (gitleaks) en bekende lekken in de npm-pakketten
-# (npm audit, ook die van Lighthouse). Elk gevonden geheim en elk lek met ernst hoog of kritiek maakt de
-# run rood.
+# Beveiligingsscans: geheimen in de hele git-historie (gitleaks), bekende lekken in de npm-pakketten
+# (npm audit, ook die van Lighthouse) en een tweede lekkenscan met een andere database (Trivy). Elk
+# gevonden geheim en elk lek met ernst hoog of kritiek maakt de run rood.
 #
 # Wanneer: bij elke push en pull request via site.yml (publiceren wacht op deze scans) en handmatig.
 # Geen vaste wekelijkse run (scheelt Actions-minuten); Dependabot meldt nieuwe lekken in de pakketten.
@@ -8,6 +8,7 @@
 # gitleaks: vaste versie, gedownload met een gecontroleerd controlegetal (SHA-256). Bijwerken: kies een
 # release die minstens twee weken oud is, zet het nummer bij VERSIE en neem het controlegetal van
 # gitleaks_<versie>_linux_x64.tar.gz over uit gitleaks_<versie>_checksums.txt van die release.
+# Trivy: zelfde werkwijze, met trivy_<versie>_Linux-64bit.tar.gz uit trivy_<versie>_checksums.txt.
 name: Beveiligingsscans
 
 on:
@@ -55,3 +56,23 @@ jobs:
       - name: Lighthouse
         if: ${{ !cancelled() }}
         run: npm audit --audit-level=high --prefix .github/lighthouse
+
+  trivy:
+    name: Lekken en instellingen (Trivy)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Trivy installeren
+        env:
+          VERSIE: 0.76.2
+          SHA256: bc0fc726e017b8927a62b2d3531d7a84ee01769daf5c99ed866dced54089fdbf
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          curl -fsSL -o "$RUNNER_TEMP/trivy.tar.gz" "https://github.com/aquasecurity/trivy/releases/download/v${VERSIE}/trivy_${VERSIE}_Linux-64bit.tar.gz"
+          echo "$SHA256  $RUNNER_TEMP/trivy.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/trivy.tar.gz" -C "$RUNNER_TEMP/bin" trivy
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+      # Leest de lockfiles (site en Lighthouse) en de instellingen; installeert niets. Geheimen doet gitleaks al.
+      - run: trivy fs --scanners vuln,misconfig --severity HIGH,CRITICAL --exit-code 1 --no-progress .
