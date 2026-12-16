@@ -80,9 +80,10 @@ menutekst: Functies
     <div class="functie" id="poll">
       <div>
         <h2>Reageren met één tik</h2>
-        <p>Bij elke oefenavond tik je <b>Ja</b>, <b>Misschien</b> of <b>Nee</b>. Nog eens tikken trekt je antwoord in. Een opmerking erbij kan bewust niet: daar zou zomaar een reden van afwezigheid in kunnen komen, en die hoort niet in de app.</p>
+        <p>Bij elke oefenavond tik je <b>Ja</b> of <b>Nee</b>. Misschien kan bewust niet: daar kan een planner niet mee plannen. Twijfel je, geef dan nog niets door; je krijgt een herinnering. Nog eens tikken trekt je antwoord in. Een opmerking erbij kan bewust niet: daar zou zomaar een reden van afwezigheid in kunnen komen, en die hoort niet in de app.</p>
         <p>Je ziet meteen <b>wie er komt</b> en of er genoeg mensen en functies zijn: groen, oranje of rood, met wat er ontbreekt, bijvoorbeeld "mist CH".</p>
-        <p id="reageren-sluiten"><b>Reageren sluit op tijd</b> als de beheerder dat instelt, bijvoorbeeld de dag ervoor op dezelfde tijd. Bij de avond staat tot wanneer het kan, en wie nog niets of "misschien" gaf, krijgt kort daarvoor een laatste melding. Daarna wijzigt alleen een planner je antwoord nog; de app zegt erbij welke planners je kunt bereiken.</p>
+        <p id="piket"><b>Piket</b> (de beheerder zet het aan): wel op de oefenavond, maar niet mee in de oefening, bijvoorbeeld omdat je elk moment weg kunt voor een melding. Wie piket heeft, telt niet mee voor de bezetting en wordt niet ingedeeld. Was je al ingedeeld, dan komt je plek vrij en krijgen de planners en de oefenleider een melding. Piket staat ook in de Excel-overzichten.</p>
+        <p id="reageren-sluiten"><b>Reageren sluit op tijd</b> als de beheerder dat instelt, bijvoorbeeld de dag ervoor op dezelfde tijd. Bij de avond staat tot wanneer het kan, en wie nog niets gaf, krijgt kort daarvoor een laatste melding. Daarna wijzigt alleen een planner je antwoord nog; de app zegt erbij welke planners je kunt bereiken.</p>
       </div>
       [[telefoon lid-avond-reageren | Ben jij erbij?]]
     </div>
@@ -207,6 +208,7 @@ menutekst: Functies
         <h2>Een handleiding in de app</h2>
         <p>Hoe werkt het ook alweer? De <b>handleiding</b> staat in de app zelf, onder Ik of via de ⓘ-knopjes op de schermen. In gewone taal, per rol, met afbeeldingen.</p>
         <p>Hij is ook te lezen zonder in te loggen en zonder internet.</p>
+        <p id="snelstarts">Bovenaan staan <b>snelstarts</b>: korte uitleg per taak in een paar stappen met plaatjes. Voor leden (zo begin je) en voor planners (een avond plannen, indelen en publiceren, te weinig mensen, na de avond, het hele jaar in één keer). Elke snelstart is er ook als afbeelding en PDF om mee te sturen, bijvoorbeeld met de inloglink.</p>
       </div>
       [[telefoon handleiding | De handleiding in de app]]
     </div>
@@ -278,6 +280,7 @@ menutekst: Functies
         <p>Download een <b>jaarsjabloon voor Excel</b> waarin alle datums al staan: kies de weekdag, elke week of om de week, en de ploegen om en om. Je vult in Excel alleen de onderwerpen in.</p>
         <p>Desgewenst laat het sjabloon de <b>schoolvakanties</b> van regio Noord, Midden of Zuid weg. Die komen uit de open data van de Rijksoverheid. Vooraf zie je welke avonden wegvallen.</p>
         <p>Terugzetten gaat door het bestand te kiezen of de cellen te plakken. De app controleert eerst alles, en pas daarna importeer je.</p>
+        <p id="jaarplanning-bijwerken"><b>Later iets veranderen?</b> Pas dezelfde Excel aan en zet hem opnieuw terug. De avonden die al in de app staan worden bijgewerkt; bij Controleren zie je per avond wat er verandert (✎). Antwoorden van leden blijven staan. Avonden die al ingedeeld of geweest zijn, pas je met de hand aan.</p>
       </div>
       [[telefoon planner-jaarplanning | Het jaarsjabloon, zonder de schoolvakanties]]
     </div>
@@ -287,7 +290,7 @@ menutekst: Functies
         <h2>Bezetting en de volgende stap</h2>
         <ul class="vink">
           <li><span class="bol groen"></span><b>Voldoende</b>: genoeg mensen en alle functies gevuld</li>
-          <li><span class="bol oranje"></span><b>Krap</b>: alleen als de "misschien"-ers komen</li>
+          <li><span class="bol oranje"></span><b>Krap</b>: alleen genoeg als wie nog moet bevestigen ook komt, zoals wie voorlopig is ingedeeld</li>
           <li><span class="bol rood"></span><b>Onvoldoende</b>, met wat er mist ("mist CH")</li>
         </ul>
         <p id="combi">Bij een <b>combi-avond</b> van meerdere ploegen staat onder de bezetting per ploeg hoeveel er komen. Ook in het bericht voor de groepsapp: "Ploeg 1: 6 ja, Ploeg 2: 4 ja".</p>
@@ -295,7 +298,7 @@ menutekst: Functies
         <p>Planners krijgen een waarschuwing als een avond kort vooraf onvoldoende bezet is, een melding zodra hij voldoende wordt, en opnieuw als hij weer onvoldoende wordt.</p>
         <p>Zelf een <b>herinnering sturen</b> aan wie nog niet reageerde kan ook (maximaal één keer per uur), net als <b>namens iemand invullen</b>, bijvoorbeeld na een telefoontje.</p>
       </div>
-      [[telefoon planner-bezetting | De volgende stap en de bezetting: krap]]
+      [[telefoon planner-bezetting | De volgende stap en de bezetting]]
     </div>
 
     <div class="functie" id="indelen">
@@ -326,8 +329,8 @@ menutekst: Functies
       <div>
         <h2>Late afmelding</h2>
         <p>Meldt iemand zich af terwijl hij al ingedeeld is, dan vraagt de app eerst of hij het zeker weet. Daarna komt zijn plek vrij.</p>
-        <p>De planners en de oefenleiders van die oefening krijgen meteen een melding, met een <b>voorstel voor een vervanger</b>: iemand die "ja" of "misschien" zei, nog niet ingedeeld is en dezelfde functie heeft.</p>
-        <p>Zegt iemand die ingedeeld is "misschien", dan blijft hij staan en komt er ook een melding.</p>
+        <p>De planners en de oefenleiders van die oefening krijgen meteen een melding, met een <b>voorstel voor een vervanger</b>: iemand die "ja" zei, nog niet ingedeeld is en dezelfde functie heeft.</p>
+        <p>Kiest iemand die ingedeeld is voor <b>Piket</b>, dan komt zijn plek ook vrij en komt er een melding.</p>
       </div>
       [[telefoon planner-late-afmelding | Melding van een late afmelding, met een mogelijke vervanger]]
     </div>

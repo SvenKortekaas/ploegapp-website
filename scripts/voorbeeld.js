@@ -203,6 +203,7 @@ async function vul(basis, beheerToken) {
     kazerne_kop: 'Oefenavond Duinwijk',
     aanwezig_qr: true, // aanwezig melden met de QR-code (feedback staat standaard aan)
     reageren_sluit_uren: 24, // reageren sluit de dag ervoor op dezelfde tijd ("Reageren kan tot …")
+    piket_aan: true, // naast Ja en Nee ook Piket: wel op de avond, niet mee in de oefening
   });
 
   // Oefenavonden
@@ -279,7 +280,7 @@ async function vul(basis, beheerToken) {
   await antwoorden(komend, [
     ...ja(['Karin', 'Bas', 'Chris', 'Dirk', 'Fleur', 'Gijs', 'Hanna', 'Ivo', 'Jesse', 'Kim', 'Lars', 'Niels', 'Pim', 'Sem']),
     ['Eva', 'ja'],
-    ['Mila', 'misschien'],
+    ['Mila', 'nee'],
     ['Olga', 'nee'],
   ]);
   await api(`/avonden/${komend.id}/indeling/automatisch`, 'POST', {});
@@ -304,20 +305,20 @@ async function vul(basis, beheerToken) {
   ], { melden: true });
   await antwoorden(varen, [
     ...ja(['Jeroen', 'Anouk', 'Chris', 'Gijs', 'Hanna', 'Ivo', 'Mila', 'Niels', 'Olga']),
-    ['Fleur', 'misschien'], ['Lars', 'misschien'], ['Roos', 'misschien'],
+    ['Fleur', 'piket'], ['Roos', 'piket'],
     ['Eva', 'nee'], ['Pim', 'nee'],
   ]);
 
   // Over 18 dagen: net gepland, nog weinig reacties
   const gs = await plan(dag(18), [{ onderwerp: 'Gevaarlijke stoffen', voertuig_ids: [ts.id], oefenleider_ids: [id('Jesse')] }], { melden: true });
-  await antwoorden(gs, [...ja(['Jesse', 'Anouk', 'Hanna']), ['Kim', 'misschien']]);
+  await antwoorden(gs, [...ja(['Jesse', 'Anouk', 'Hanna'])]);
 
   // Over 21 dagen: een activiteit zonder oefening (geen bezetting, alleen hoeveel er komen)
   const bbq = await api('/avonden', 'POST', {
     titel: 'Jaarafsluiting met BBQ', activiteit: true, datum: dag(21), start: '18:00', eind: '22:00',
     locatie: 'Kazerne Duinwijk', ploeg_ids: ploegen, melden: false,
   });
-  await antwoorden(bbq, [...ja(['Karin', 'Anouk', 'Chris', 'Gijs', 'Ivo', 'Jeroen', 'Niels']), ['Pim', 'misschien']]);
+  await antwoorden(bbq, [...ja(['Karin', 'Anouk', 'Chris', 'Gijs', 'Ivo', 'Jeroen', 'Niels']), ['Pim', 'nee']]);
 
   // Afwezigheid (zonder reden: die vraagt de app bewust niet)
   await api('/afwezigheid', 'POST', { lid_id: id('Dirk'), van: dag(8), tot: dag(22) });
