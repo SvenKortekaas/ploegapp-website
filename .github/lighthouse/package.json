@@ -1,8 +1,8 @@
 {
   "name": "ploegapp-website-lighthouse",
   "private": true,
-  "description": "Alleen voor de wekelijkse meting met Lighthouse (.github/workflows/lighthouse.yml)",
+  "description": "Alleen voor de meting met Lighthouse na het publiceren (.github/workflows/lighthouse.yml)",
   "devDependencies": {
-    "lighthouse": "13.5.0"
+    "lighthouse": "13.8.0"
   }
 }
